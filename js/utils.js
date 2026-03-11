@@ -9,16 +9,18 @@ const DEFAULT_TASKS = [
 ];
 
 export function getTasksLocalStorage() {
-  const tasksJson = localStorage.getItem('tasks');
-  if (!tasksJson) return DEFAULT_TASKS;
+    const tasksJSON = localStorage.getItem('tasks')
+    if (!tasksJSON) {
+        return DEFAULT_TASKS;
+    }
 
-  try {
-    const tasks = JSON.parse(tasksJson);
-    if (!Array.isArray(tasks) || tasks.length === 0) return DEFAULT_TASKS;
-    return tasks;
-  } catch {
-    return DEFAULT_TASKS;
-  }
+    try {
+        return JSON.parse(tasksJSON)
+    } catch (error) {
+        console.error('Ошибка парсинга задач из localStorage:', error)
+        localStorage.removeItem('tasks')
+        return DEFAULT_TASKS;
+    }
 }
 
 export function setTasksLocalStorage(tasks) {
